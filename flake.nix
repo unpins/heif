@@ -172,11 +172,10 @@
             "-Dlibdeflate_DIR=${lib.getDev p.libdeflate}/lib/cmake/libdeflate"
             "-Dzstd_DIR=${lib.getDev p.zstd}/lib/cmake/zstd"
           ];
-          # libheif's own suite is `BUILD_TESTING` (catch2 + ~25 test binaries):
-          # it roughly triples the build of a package whose useful part is four
-          # programs, and its encoder tests SKIP when an encoder is missing. The
-          # installCheck below is the cheap half that matters here — it runs a
-          # real encode.
+          # libheif's own suite (`BUILD_TESTING`, catch2 + ~25 binaries) stays
+          # off, as in nixpkgs, which does not run it either: it roughly triples
+          # the build and its encoder tests SKIP when an encoder is missing. The
+          # installCheck below covers what matters here — a real encode.
           doCheck = false;
           # A codec that fails to REGISTER and a codec that registers and cannot
           # encode both leave `heif-enc --version` printing the same line. The
