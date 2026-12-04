@@ -216,6 +216,9 @@
     ulib.mkStandaloneFlake {
       inherit self;
       name = "heif";
+      # libheif is LGPL-3.0-or-later; x265 (HEVC encoding, GPL-2.0-or-later)
+      # makes the binary GPL-3.0-or-later.
+      license = "GPL-3.0-or-later";
       # libheif's own cmake install stages the programs' man pages on every
       # platform, Windows included, so each binary embeds its own.
       # Multicall: the applet is chosen by argv[0] (the names `unpin install`
